@@ -1,0 +1,346 @@
+@import '../../Components/variables.scss';
+@import '../../Components/mixins.scss';
+
+.dashboard-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: $spacing-xl;
+  background: $bg-color;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  
+  // Decorative Circles
+  .decorative-circle {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    
+    &.circle-1 {
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, $primary-light, $secondary-light);
+      opacity: 0.1;
+    }
+    
+    &.circle-2 {
+      bottom: -150px;
+      left: -150px;
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, $secondary, $accent);
+      opacity: 0.08;
+    }
+  }
+  
+  // Header Section
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-xl;
+    position: relative;
+    z-index: 1;
+    
+    h1 {
+      color: $primary;
+      font-size: 2.5rem;
+      text-shadow: 1px 1px 2px $shadow-light;
+      margin: 0;
+    }
+    
+    .logout-btn {
+      @include neumorphic-button('outline');
+      color: $text-secondary;
+      padding: $spacing-sm $spacing-md;
+      
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+  
+  // Stats Section
+  .stats-container {
+    position: relative;
+    z-index: 1;
+    margin-bottom: $spacing-xxl;
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: $spacing-lg;
+      
+      .stat-card {
+        @include neumorphic-card();
+        padding: $spacing-lg;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        
+        .stat-icon {
+          width: 60px;
+          height: 60px;
+          margin: 0 auto $spacing-md;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          
+          svg {
+            width: 30px;
+            height: 30px;
+          }
+        }
+        
+        h3 {
+          color: $text-secondary;
+          margin-bottom: $spacing-sm;
+          font-size: 1.1rem;
+          font-weight: 600;
+        }
+        
+        p {
+          font-size: 2.5rem;
+          font-weight: bold;
+          margin: 0;
+        }
+        
+        &.total {
+          background: linear-gradient(145deg, #f0f0ff, #d8d6ff);
+          
+          .stat-icon {
+            background: rgba(99, 102, 241, 0.1);
+            color: $primary;
+          }
+          
+          p {
+            color: $primary;
+          }
+        }
+        
+        &.open {
+          background: linear-gradient(145deg, #e6f7ff, #d4f1d4);
+          
+          .stat-icon {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+          }
+          
+          p {
+            color: #10b981;
+          }
+        }
+        
+        &.in-progress {
+          background: linear-gradient(145deg, #fff8e1, #ffecb3);
+          
+          .stat-icon {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+          }
+          
+          p {
+            color: #f59e0b;
+          }
+        }
+        
+        &.resolved {
+          background: linear-gradient(145deg, #f5f5f5, #e0e0e0);
+          
+          .stat-icon {
+            background: rgba(107, 114, 128, 0.1);
+            color: #6b7280;
+          }
+          
+          p {
+            color: #6b7280;
+          }
+        }
+      }
+    }
+  }
+  
+  // Tickets Table Section
+  .tickets-table-section {
+    position: relative;
+    z-index: 1;
+    margin-bottom: $spacing-xl;
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $spacing-lg;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+      
+      h2 {
+        color: $primary;
+        margin: 0;
+        font-size: 1.8rem;
+      }
+      
+      .action-buttons {
+        display: flex;
+        gap: $spacing-md;
+        
+        .action-btn {
+          padding: $spacing-sm $spacing-md;
+          border-radius: $radius-sm;
+          font-weight: 600;
+          text-decoration: none;
+          transition: $transition;
+          font-size: 0.9rem;
+          
+          &.primary {
+            @include neumorphic-button('raised');
+            background: $primary;
+            color: white;
+            
+            &:hover {
+              background: $primary-dark;
+            }
+          }
+          
+          &.secondary {
+            @include neumorphic-button('outline');
+            color: $primary;
+            border: 2px solid $primary;
+            
+            &:hover {
+              background: rgba(99, 102, 241, 0.1);
+            }
+          }
+        }
+      }
+    }
+    
+    .table-container {
+      @include neumorphic-card();
+      padding: 0;
+      overflow: hidden;
+      
+      .tickets-table {
+        width: 100%;
+        border-collapse: collapse;
+        
+        thead {
+          background: rgba(99, 102, 241, 0.05);
+          
+          th {
+            padding: $spacing-md $spacing-lg;
+            text-align: left;
+            font-weight: 600;
+            color: $text-secondary;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+          }
+        }
+        
+        tbody {
+          tr {
+            transition: $transition;
+            
+            &:hover {
+              background: rgba(99, 102, 241, 0.02);
+            }
+            
+            td {
+              padding: $spacing-md $spacing-lg;
+              border-bottom: 1px solid rgba(99, 102, 241, 0.05);
+              
+              &.ticket-id {
+                font-weight: 600;
+                color: $text-secondary;
+                font-size: 0.9rem;
+              }
+              
+              &.ticket-title {
+                font-weight: 600;
+                color: $text-primary;
+              }
+              
+              &.ticket-description {
+                color: $text-secondary;
+                font-size: 0.9rem;
+                max-width: 300px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+              }
+              
+              &.ticket-status {
+                .status-badge {
+                  padding: $spacing-xs $spacing-sm;
+                  border-radius: $radius-sm;
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                  
+                  &.open {
+                    background: rgba(16, 185, 129, 0.1);
+                    color: #10b981;
+                  }
+                  
+                  &.in_progress {
+                    background: rgba(245, 158, 11, 0.1);
+                    color: #f59e0b;
+                  }
+                  
+                  &.closed {
+                    background: rgba(107, 114, 128, 0.1);
+                    color: #6b7280;
+                  }
+                }
+              }
+              
+              &.ticket-date {
+                color: $text-secondary;
+                font-size: 0.9rem;
+              }
+              
+              &.ticket-actions {
+                .action-link {
+                  color: $primary;
+                  text-decoration: none;
+                  font-weight: 500;
+                  margin-right: $spacing-md;
+                  font-size: 0.9rem;
+                  
+                  &:hover {
+                    text-decoration: underline;
+                  }
+                  
+                  &:last-child {
+                    margin-right: 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  // Wave Background
+  .wave-background {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    z-index: 0;
+    overflow: hidden;
+    
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

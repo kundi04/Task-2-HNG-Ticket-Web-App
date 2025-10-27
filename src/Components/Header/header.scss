@@ -1,0 +1,98 @@
+@import '../../Components/variables.scss';
+@import '../../Components/mixins.scss';
+
+.header {
+  border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+  background: $card-bg;
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 95%;
+    margin: 0 auto;
+  @include neumorphic('small');
+  
+  .header-content {
+    max-width: 14040px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    
+    .logo-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      transition: $transition;
+      
+      h2 {
+        margin: 0;
+        color: $primary;
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-shadow: 1px 1px 2px $shadow-light;
+        transition: $transition;
+      }
+      
+      &:hover h2 {
+        color: $primary-dark;
+        transform: translateY(-1px);
+      }
+    }
+  }
+  
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    
+    .nav-btn {
+      padding: $spacing-sm $spacing-md;
+      border-radius: $radius-sm;
+      font-weight: 500;
+      cursor: pointer;
+      transition: $transition;
+      border: none;
+      outline: none;
+      
+      &.secondary {
+        @include neumorphic-button('flat');
+        color: $text-secondary;
+        
+        &:hover {
+          color: $primary;
+        }
+      }
+      
+      &.primary {
+        @include neumorphic-button('raised');
+        background: $primary;
+        color: white;
+        
+        &:hover {
+          background: $primary-dark;
+        }
+      }
+    }
+    
+    .logout-btn {
+      @include neumorphic-button('flat');
+      padding: $spacing-sm $spacing-md;
+      color: $text-secondary;
+      font-weight: 500;
+      cursor: pointer;
+      
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+}

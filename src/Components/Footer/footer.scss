@@ -1,0 +1,32 @@
+@import '../variables.scss';
+@import '../mixins.scss';
+
+.footer {
+  margin-top: $spacing-xl;
+  padding: $spacing-lg 0;
+  background: $card-bg ;
+  @include neumorphic('small');
+  border-top: 1px solid rgba(99, 102, 241, 0.1);
+  
+  .footer-content {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+    text-align: center;
+    
+    span {
+      color: $text-secondary;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+  }
+  
+  // Add subtle hover effect
+  &:hover {
+    .footer-content span {
+      color: $primary;
+      transition: $transition;
+    }
+  }
+}

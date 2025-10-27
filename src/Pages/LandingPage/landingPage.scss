@@ -1,0 +1,123 @@
+@import '../../Components/variables.scss';
+@import '../../Components/mixins.scss';
+
+.landing-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  // background: $bg-color;
+  min-height: 100vh;
+}
+
+.landing-hero {
+  position: relative;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(120deg, #e0e7ff 0%, #f0f0ff 100%);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin: $spacing-xl 0;
+  @include neumorphic('large');
+  
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    
+    &.circle-1 {
+      top: 40px;
+      left: -60px;
+      width: 180px;
+      height: 180px;
+      background: $primary-light;
+      opacity: 0.5;
+    }
+    
+    &.circle-2 {
+      bottom: 30px;
+      right: -50px;
+      width: 120px;
+      height: 120px;
+      background: $secondary;
+      opacity: 0.15;
+    }
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: $spacing-xxl $spacing-md;
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: $spacing-md;
+      color: $primary;
+      text-shadow: 0 2px 8px $shadow-light;
+    }
+    
+    p {
+      font-size: 1.2rem;
+      margin-bottom: $spacing-xl;
+      color: $text-secondary;
+    }
+    
+    .cta {
+      display: flex;
+      gap: $spacing-md;
+      justify-content: center;
+      
+      .btn-primary {
+        @include neumorphic-button('raised');
+      }
+      
+      .btn-secondary {
+        @include neumorphic-button('outline');
+      }
+    }
+  }
+  
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    z-index: 1;
+    
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.features-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-lg;
+  justify-content: center;
+  margin: $spacing-xl 0;
+  margin-bottom: 100px;
+  
+  
+  .feature-card {
+    @include neumorphic-card();
+    min-width: 260px;
+    max-width: 320px;
+    text-align: center;
+    
+    h3 {
+      color: $secondary;
+      margin-bottom: $spacing-md;
+      font-size: 1.3rem;
+    }
+    
+    p {
+      color: $text-secondary;
+      line-height: 1.6;
+    }
+  }
+}

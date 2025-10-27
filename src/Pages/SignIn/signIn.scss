@@ -1,0 +1,89 @@
+@import '../../Components/variables.scss';
+@import '../../Components/mixins.scss';
+
+.signin-section {
+  max-width: 400px;
+  margin: $spacing-xl auto;
+  @include neumorphic-card();
+  padding: $spacing-xl;
+  background: $card-bg;
+  
+  h2 {
+    color: $primary;
+    margin-bottom: $spacing-lg;
+    font-size: 2rem;
+    text-align: center;
+    text-shadow: 1px 1px 2px $shadow-light;
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xs;
+      
+      label {
+        font-weight: 600;
+        color: $text-secondary;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      input {
+        @include neumorphic-input();
+        padding: $spacing-md;
+        font-size: 1rem;
+        
+        &:focus {
+          box-shadow: 
+            inset 6px 6px 12px $shadow-inset-dark,
+            inset -6px -6px 12px $shadow-inset-light,
+            0 0 0 2px rgba(99, 102, 241, 0.3);
+        }
+      }
+    }
+    
+    .error-message {
+      color: #e53e3e;
+      margin-top: $spacing-sm;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: $spacing-sm;
+      border-radius: $radius-sm;
+      background: rgba(229, 62, 62, 0.1);
+    }
+    
+    .submit-btn {
+      @include neumorphic-button('raised');
+      margin-top: $spacing-md;
+      padding: $spacing-md;
+      font-size: 1rem;
+      background: $primary;
+      
+      &:hover {
+        background: $primary-dark;
+      }
+    }
+  }
+  
+  .form-footer {
+    margin-top: $spacing-lg;
+    text-align: center;
+    color: $text-secondary;
+    
+    a {
+      color: $primary;
+      text-decoration: none;
+      font-weight: 600;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

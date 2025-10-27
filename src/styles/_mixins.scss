@@ -1,0 +1,11 @@
+@mixin neumorphic($color: $card-bg, $radius: $radius) {
+  background: $color;
+  border-radius: $radius;
+  box-shadow: 8px 8px 24px #e0e7ff, -8px -8px 24px #fff;
+}
+
+@mixin neumorphic-inset($color: $card-bg, $radius: $radius) {
+  background: $color;
+  border-radius: $radius;
+  box-shadow: inset 4px 4px 12px #e0e7ff, inset -4px -4px 12px #fff;
+}

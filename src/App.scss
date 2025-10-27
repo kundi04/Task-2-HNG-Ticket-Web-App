@@ -1,0 +1,65 @@
+@import './styles/variables';
+@import './styles/mixins';
+
+body {
+  background: $bg;
+  color: $text;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+button {
+  @include neumorphic($primary, 12px);
+  color: #fff;
+  border: none;
+  padding: 12px 32px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background $transition, box-shadow $transition;
+  &:hover, &:focus {
+    background: $secondary;
+    outline: none;
+  }
+}
+
+input, select, textarea {
+  @include neumorphic-inset();
+  border: none;
+  padding: 10px 16px;
+  font-size: 1rem;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  width: 100%;
+  transition: box-shadow $transition;
+  &:focus {
+    box-shadow: 0 0 0 2px $primary;
+    outline: none;
+  }
+}
+
+.card {
+  @include neumorphic();
+  padding: 32px;
+  margin: 16px 0;
+}
+
+.status-open {
+  background: $success;
+  color: #fff;
+}
+.status-in_progress {
+  background: $warning;
+  color: #fff;
+}
+.status-closed {
+  background: $muted;
+  color: #fff;
+}

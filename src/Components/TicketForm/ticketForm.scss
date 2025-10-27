@@ -1,0 +1,31 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.ticket-form {
+  @include neumorphic-inset();
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 24px;
+  margin-bottom: 16px;
+  max-width: 400px;
+  label {
+    font-weight: 500;
+    color: $text;
+  }
+  input, select, textarea {
+    @include neumorphic-inset();
+    margin-bottom: 8px;
+  }
+  .error {
+    color: #f44336;
+    margin-top: 4px;
+  }
+  .form-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    button {
+      flex: 1;
+    }
+  }
+}

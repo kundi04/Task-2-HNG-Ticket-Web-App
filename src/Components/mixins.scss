@@ -1,0 +1,145 @@
+// mixins.scss
+// Neumorphic effect mixin
+@mixin neumorphic($size: 'medium') {
+  background: $card-bg;
+  border-radius: $radius;
+  box-shadow: 
+    8px 8px 16px $shadow-dark,
+    -8px -8px 16px $shadow-light;
+  transition: $transition;
+  
+  @if $size == 'small' {
+    box-shadow: 
+      4px 4px 8px $shadow-dark,
+      -4px -4px 8px $shadow-light;
+  } @else if $size == 'large' {
+    box-shadow: 
+      12px 12px 24px $shadow-dark,
+      -12px -12px 24px $shadow-light;
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      10px 10px 20px $shadow-dark,
+      -10px -10px 20px $shadow-light;
+  }
+}
+
+// Inset neumorphic effect mixin
+@mixin neumorphic-inset($size: 'medium') {
+  background: $card-bg;
+  border-radius: $radius;
+  box-shadow: 
+    inset 8px 8px 16px $shadow-inset-dark,
+    inset -8px -8px 16px $shadow-inset-light;
+  
+  @if $size == 'small' {
+    box-shadow: 
+      inset 4px 4px 8px $shadow-inset-dark,
+      inset -4px -4px 8px $shadow-inset-light;
+  } @else if $size == 'large' {
+    box-shadow: 
+      inset 12px 12px 24px $shadow-inset-dark,
+      inset -12px -12px 24px $shadow-inset-light;
+  }
+}
+
+// Button neumorphic effect mixin
+@mixin neumorphic-button($type: 'flat') {
+  padding: $spacing-md $spacing-xl;
+  border-radius: $radius-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  border: none;
+  outline: none;
+  
+  @if $type == 'flat' {
+    background: $card-bg;
+    color: $primary;
+    box-shadow: 
+      6px 6px 12px $shadow-dark,
+      -6px -6px 12px $shadow-light;
+    
+    &:hover {
+      box-shadow: 
+        inset 2px 2px 5px $shadow-inset-dark,
+        inset -2px -2px 5px $shadow-inset-light;
+    }
+    
+    &:active {
+      box-shadow: 
+        inset 4px 4px 8px $shadow-inset-dark,
+        inset -4px -4px 8px $shadow-inset-light;
+    }
+  } @else if $type == 'raised' {
+    background: $primary;
+    color: white;
+    box-shadow: 
+      6px 6px 12px $shadow-dark,
+      -6px -6px 12px $shadow-light;
+    
+    &:hover {
+      background: $primary-dark;
+      transform: translateY(-2px);
+      box-shadow: 
+        8px 8px 16px $shadow-dark,
+        -8px -8px 16px $shadow-light;
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: 
+        4px 4px 8px $shadow-dark,
+        -4px -4px 8px $shadow-light;
+    }
+  } @else if $type == 'outline' {
+    background: transparent;
+    color: $primary;
+    border: 2px solid $primary;
+    
+    &:hover {
+      background: rgba(99, 102, 241, 0.1);
+    }
+  }
+}
+
+// Card neumorphic effect mixin
+@mixin neumorphic-card {
+  background: $card-bg;
+  border-radius: $radius;
+  padding: $spacing-lg;
+  box-shadow: 
+    8px 8px 16px $shadow-dark,
+    -8px -8px 16px $shadow-light;
+  transition: $transition;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+      12px 12px 24px $shadow-dark,
+      -12px -12px 24px $shadow-light;
+  }
+}
+
+// Input neumorphic effect mixin
+@mixin neumorphic-input {
+  background: $card-bg;
+  border: none;
+  border-radius: $radius-sm;
+  padding: $spacing-md;
+  box-shadow: 
+    inset 4px 4px 8px $shadow-inset-dark,
+    inset -4px -4px 8px $shadow-inset-light;
+  color: $text-primary;
+  outline: none;
+  transition: $transition;
+  
+  &:focus {
+    box-shadow: 
+      inset 6px 6px 12px $shadow-inset-dark,
+      inset -6px -6px 12px $shadow-inset-light,
+      0 0 0 2px rgba(99, 102, 241, 0.3);
+  }
+}
